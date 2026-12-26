@@ -89,7 +89,7 @@ def keys(s):
         s.ok(p.locator('.on-flat[data-show]').count() == 4, 'reduced motion opens at once')
         p.locator('.side-flat').first.focus(); p.keyboard.press('Enter'); s.ok('Flat 4A' in p.locator('.side h1').inner_text(), 'keyboard flat')
         p.keyboard.press('Escape')
-        for h in p.eval_on_selector_all('a[href^="/agency-demos/realestate"]', 'els => [...new Set(els.map(e => e.href))]'): s.ok(p.request.get(h).status == 200, f'dead link {h}')
+        for h in p.eval_on_selector_all('a[href^="/realestate/"]', 'els => [...new Set(els.map(e => e.href))]'): s.ok(p.request.get(h).status == 200, f'dead link {h}')
     # the page can still be scrolled by swiping up on the building
     with s.page(390) as p:
         p.locator(READY).wait_for(timeout=20000); swipe(p, 160, 350, -260)

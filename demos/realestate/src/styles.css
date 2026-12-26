@@ -47,7 +47,7 @@
   .demo-bar legend { float: left; font-weight: 600; }
   .demo-bar label { clear: both; display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; }
   .demo-bar input { width: 1.15rem; height: 1.15rem; }
-  .demo-bar-cta { background: #ffc766; color: #101a3a; font-weight: 600; padding: .25rem .9rem; }
+  .demo-bar-cta { white-space: nowrap; background: #ffc766; color: #101a3a; font-weight: 600; padding: .25rem .9rem; }
   @media (max-width: 767px) { .demo-bar-wide { display: none; } }
 
   .head { background: var(--sky); transition: background-color 500ms ease; }

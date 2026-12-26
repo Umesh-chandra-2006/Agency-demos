@@ -5,7 +5,7 @@ def flows(s, w):
         s.shot(p, f'home-{w}', full=True); s.layout(p, f'gallery {w}')
         for h in p.eval_on_selector_all('a.open', 'els => els.map(e => e.href)'):
             s.ok(p.request.get(h).status == 200, f'dead link {h}')
-        s.ok(p.locator('.cta').count() == 0, 'contact hidden while config is empty')
+        s.ok(p.locator('.cta').count() == 2 and p.locator('.cta').first.get_attribute('href').startswith(('mailto:', 'https://wa.me/')), 'contact buttons work')
 
 def peeks(s):
     with s.page(1440) as p:

@@ -7,7 +7,7 @@ export const agency = {
   /** Shown in the gallery and in each demo's top bar. */
   name: 'Demo websites',
   /** Example: hello@yourdomain.in */
-  email: '',
+  email: 'thirumaniumeshchandra2006@gmail.com',
   /** Digits only, with country code. Example: 919800000000 */
   whatsapp: '',
 }

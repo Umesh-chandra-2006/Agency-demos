@@ -88,6 +88,6 @@ def more(s):
     with s.page(1440, reduced_motion='reduce') as p:
         p.locator('.tray button').first.focus(); p.keyboard.press('Enter'); s.ok(p.locator('.leaf li').count() == 1, 'keyboard serve')
         p.locator('.leaf li button').focus(); p.keyboard.press('Enter'); p.locator('dialog.custom[open]').wait_for(); p.keyboard.press('Escape'); p.wait_for_timeout(100); s.ok(p.locator('dialog.custom[open]').count() == 0, 'escape closes')
-        for h in p.eval_on_selector_all('a[href^="/agency-demos/restaurant"]', 'els => [...new Set(els.map(e => e.href))]'): s.ok(p.request.get(h).status == 200, f'dead link {h}')
+        for h in p.eval_on_selector_all('a[href^="/restaurant/"]', 'els => [...new Set(els.map(e => e.href))]'): s.ok(p.request.get(h).status == 200, f'dead link {h}')
 
 run('restaurant', flow1, flow2, flow3, flow4, flow5, flow6, states, more)

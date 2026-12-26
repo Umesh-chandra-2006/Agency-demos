@@ -79,12 +79,12 @@ def more(s):
     with s.page(1440, reduced_motion='reduce') as p:
         p.locator('[data-area=knee]').focus(); p.keyboard.press('Enter')
         s.ok(p.locator('.answer h2').inner_text() == 'Knee', 'keyboard picks area')
-        p.get_by_role('button', name='Demo states').focus(); p.keyboard.press('Enter'); s.shot(p, 'demo-menu'); s.layout(p, 'demo menu')
+        p.get_by_role('button', name='States', exact=True).focus(); p.keyboard.press('Enter'); s.shot(p, 'demo-menu'); s.layout(p, 'demo menu')
         p.keyboard.press('Escape'); s.ok(p.locator('.demo-bar fieldset').is_hidden(), 'escape closes demo menu')
     # links, back button, 404
     with s.page(390, 'nothing-404/') as p: pass
     with s.page(1440) as p:
-        for h in p.eval_on_selector_all('a[href^="/agency-demos/clinic"]', 'els => [...new Set(els.map(e => e.href))]'):
+        for h in p.eval_on_selector_all('a[href^="/clinic/"]', 'els => [...new Set(els.map(e => e.href))]'):
             s.ok(p.request.get(h).status == 200, f'dead link {h}')
         p.get_by_role('link', name='Treatments', exact=True).first.click(); p.go_back()
         s.ok(p.locator('#ask').is_visible(), 'back button')

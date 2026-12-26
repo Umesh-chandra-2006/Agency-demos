@@ -42,7 +42,7 @@
   .demo-bar fieldset { position: absolute; z-index: 80; right: 0; top: 100%; width: 17rem; background: #fff; color: var(--color-rubber); padding: .9rem 1rem; box-shadow: 0 18px 40px -12px rgb(23 25 28 / .5); font-size: 1rem; }
   .demo-bar fieldset :focus-visible { outline-color: var(--color-blue); }
   .demo-bar legend { float: left; font-weight: 700; } .demo-bar label { clear: both; display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; } .demo-bar input { width: 1.15rem; height: 1.15rem; }
-  .demo-bar-cta { background: var(--color-yellow); color: var(--color-rubber); font-weight: 700; padding: .25rem .9rem; }
+  .demo-bar-cta { white-space: nowrap; background: var(--color-yellow); color: var(--color-rubber); font-weight: 700; padding: .25rem .9rem; }
   @media (max-width: 767px) { .demo-bar-wide { display: none; } }
 
   .head-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; min-height: 4.5rem; }

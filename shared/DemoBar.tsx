@@ -41,11 +41,11 @@ export function DemoBar({ demo, about, states }: { demo: string; about: string; 
         All demos<span className="demo-bar-wide"> by {agency.name}</span>
       </a>
       <p>
-        Demo website<span className="demo-bar-wide">, not a real business</span>
+        Demo site<span className="demo-bar-wide">, not a real business</span>
       </p>
       <div ref={box} className="demo-bar-states">
         <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-          Demo states
+          States
         </button>
         <fieldset id={id} hidden={!open}>
           <legend>See how the site handles</legend>
@@ -59,7 +59,7 @@ export function DemoBar({ demo, about, states }: { demo: string; about: string; 
       </div>
       {contact && (
         <a className="demo-bar-cta" href={contact}>
-          Get a site like this
+          Get a site<span className="demo-bar-wide"> like this</span>
         </a>
       )}
     </aside>

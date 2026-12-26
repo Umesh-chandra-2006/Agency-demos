@@ -8,7 +8,7 @@ sys.stdout.reconfigure(encoding='utf-8')  # rupee signs on a Windows console
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / '.shots'
 PORT = int(os.environ.get('PORT', 4173))
-BASE = f'http://localhost:{PORT}/agency-demos/'
+BASE = f'http://localhost:{PORT}/'
 SIZES = {390: 844, 768: 1024, 1440: 900}
 SETTLE = "document.getAnimations().forEach(a => { try { if (a.effect.getComputedTiming().iterations !== Infinity) a.finish() } catch {} })"
 AXE = ROOT / 'node_modules/axe-core/axe.min.js'

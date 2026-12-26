@@ -1,6 +1,6 @@
 # Progress
 
-**Exact next step:** none, all six demos and the gallery are finished. When you are ready: fill in `shared/agency.config.ts` to show the contact buttons, then push and turn on GitHub Pages.
+**Exact next step:** import the GitHub repo in Vercel and press Deploy. Still open: the agency name and WhatsApp number in `shared/agency.config.ts`. Sites now build for the domain root, which is what Vercel needs.
 
 | Order | Site | Status |
 |---|---|---|
