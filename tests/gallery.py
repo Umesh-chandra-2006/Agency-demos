@@ -3,9 +3,10 @@ from kit import *
 def flows(s, w):
     with s.page(w) as p:
         s.shot(p, f'home-{w}', full=True); s.layout(p, f'gallery {w}')
+        s.ok(p.locator('.logo').bounding_box()['height'] < 50 and p.locator('.cta').first.bounding_box()['height'] < 50, f'{w} header on one line')
         for h in p.eval_on_selector_all('a.open', 'els => els.map(e => e.href)'):
             s.ok(p.request.get(h).status == 200, f'dead link {h}')
-        s.ok(p.locator('.cta').count() == 2 and p.locator('.cta').first.get_attribute('href').startswith(('mailto:', 'https://wa.me/')), 'contact buttons work')
+        s.ok(p.locator('.cta').count() == 2 and p.locator('.cta').first.get_attribute('href').startswith(('mailto:', 'https://wa.me/')), 'contact buttons work'); s.ok(p.locator('.logo').inner_text() == 'Ping n Pixels' and 'your%20demo%20websites' in p.locator('.cta').first.get_attribute('href'), 'agency name and message')
 
 def peeks(s):
     with s.page(1440) as p:

@@ -21,10 +21,11 @@
   .skip:focus { top: 1rem; }
   .head, .intro, .end, .band { padding-inline: max(1.25rem, (100% - 78rem) / 2); }
   .head { display: flex; justify-content: space-between; align-items: center; min-height: 4.5rem; }
-  .logo { font-weight: 700; font-size: 1.15rem; min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .logo, .cta { white-space: nowrap; } @media (max-width: 599px) { .cta-more { display: none; } }
+  .mark { flex-shrink: 0; width: 2.25rem; height: 2.25rem; } .logo { gap: .7rem; font-weight: 750; font-size: 1.35rem; letter-spacing: -.02em; min-height: 2.75rem; display: inline-flex; align-items: center; }
   .cta { background: var(--color-ink); color: #fff; font-weight: 600; min-height: 2.9rem; display: inline-flex; align-items: center; padding-inline: 1.2rem; }
   .intro { padding-block: 3rem 4.5rem; }
-  .intro h1 { font-size: clamp(2.5rem, 1.2rem + 5.6vw, 5.6rem); line-height: 1; font-weight: 750; letter-spacing: -.035em; max-width: 13ch; }
+  .intro h1 { font-size: clamp(2.5rem, 1.2rem + 5.6vw, 5.6rem); line-height: 1.07; font-weight: 750; letter-spacing: -.035em; max-width: 13ch; }
   .intro p { margin-top: 1.75rem; font-size: 1.2rem; max-width: 52ch; color: var(--color-soft); }
   @media (min-width: 1000px) { .intro-home { display: grid; grid-template-columns: 1.25fr 1fr; gap: 4rem; align-items: center; } }
   .index a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; min-height: 4.1rem; padding: .5rem 1.4rem; line-height: 1.25; transition: padding 220ms cubic-bezier(.23, 1, .32, 1); } .index b { font-size: 1.3rem; font-weight: 700; letter-spacing: -.015em; } @media (hover: hover) { .index a:hover { padding-left: 2.2rem; } } .index a:focus-visible { position: relative; z-index: 1; outline-color: var(--color-ink); outline-offset: 2px; } @media (max-width: 999px) { .index { margin-top: 2.25rem; } } @media (max-width: 599px) { .intro { padding-bottom: 0; } .index { margin-inline: -1.25rem; } .index a { padding-inline: 1.25rem; flex-direction: column; justify-content: center; align-items: flex-start; } }

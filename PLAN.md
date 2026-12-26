@@ -239,7 +239,7 @@ A neighbourhood clinic for families, including older patients. The job: get some
 
 Six full-width bands, each in its own demo's colours and font, with a small working piece of its signature interaction. Its own font is Epilogue. A basic version is built right after the clinic, and each demo is added when finished. Final polish comes last.
 
-**Agency details** (name, email, WhatsApp number) live in one file, `shared/agency.config.ts`. Until they are filled in, the name shows as "Demo websites" and contact buttons are hidden.
+**Agency details** (name, email, WhatsApp number) live in one file, `shared/agency.config.ts`. The agency is Ping n Pixels. Contact buttons hide when both email and number are empty.
 
 ## How it will be built
 

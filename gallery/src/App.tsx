@@ -3,14 +3,22 @@ import { demos } from './demos'
 
 const base = import.meta.env.BASE_URL
 
+/** A chat bubble made of pixels, on a 9 by 9 grid. */
+const Mark = () => (
+  <svg viewBox="0 0 9 9" className="mark" shapeRendering="crispEdges" aria-hidden="true">
+    <path d="M1 0h7v1h1v5h-1v1h-4v1h-1v1h-1v-2h-1v-1h-1v-5h1z" fill="currentColor" />
+    <path d="M2 3h1v1h-1z" fill="#f7b917" /><path d="M4 3h1v1h-1z" fill="#bfe3d3" /><path d="M6 3h1v1h-1z" fill="#ff8fb8" />
+  </svg>
+)
+
 export function App({ path }: { path: string }) {
-  const contact = contactLink('your gallery')
+  const contact = contactLink()
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
       <header className="head">
-        <a href={base} className="logo">{agency.name}</a>
-        {contact && <a href={contact} className="cta">Get a site like these</a>}
+        <a href={base} className="logo"><Mark />{agency.name}</a>
+        {contact && <a href={contact} className="cta">Get a site<span className="cta-more">&nbsp;like these</span></a>}
       </header>
       <main id="main">
         {path !== '/' ? (
