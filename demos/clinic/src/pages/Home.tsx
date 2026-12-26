@@ -19,6 +19,7 @@ function Finder() {
   const [mode, setMode] = useState<'map' | 'list'>('map')
   const stage = useRef<HTMLDivElement>(null)
   const card = useRef<HTMLDivElement>(null)
+  const map = useRef<HTMLDivElement>(null)
   const mounted = useMounted()
   const gone = useGone()
   const [demo] = useDemoState('clinic')
@@ -30,8 +31,12 @@ function Finder() {
       else if (back.some((p) => p.id === id)) setSide('back')
     }
     setArea(id === area ? null : id)
-    // On phones the answer sits below the list, so bring it into view.
-    if (mode === 'list' || areaById(id)?.anywhere) setTimeout(() => card.current && card.current.getBoundingClientRect().top > innerHeight * 0.6 && card.current.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 30)
+    // On phones the answer sits below. Bring it up so the 112 notice is on screen straight away.
+    if (id !== area && matchMedia('(max-width: 899px)').matches)
+      setTimeout(() => {
+        const target = mode === 'map' && !areaById(id)?.anywhere ? map.current : card.current
+        target?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+      }, 30)
   }
 
   const a = areaById(area)
@@ -56,7 +61,7 @@ function Finder() {
         </div>
       </div>
 
-      <div className="stage-map">
+      <div ref={map} className="stage-map">
         {mode === 'map' ? (
           <BodyMap side={side} area={area} onPick={pick} stage={stage} card={card} />
         ) : (

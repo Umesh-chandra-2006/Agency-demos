@@ -1,0 +1,4 @@
+{
+  "colors": { "white": "#FFFFFF", "ink": "#1C1A2E", "soft": "#56536B", "scrubs": "#BFE3D3", "clinicink": "#12323A", "beet": "#A3174F" },
+  "pairs": [["ink", "white", "text"], ["soft", "white", "text"], ["white", "ink", "text"], ["clinicink", "scrubs", "text"], ["white", "clinicink", "text"], ["white", "beet", "text"]]
+}

@@ -17,7 +17,7 @@ const blank: Form = { forWho: 'me', name: '', age: '', phone: '', note: '' }
 
 function check(f: Form) {
   const e: Partial<Record<keyof Form, string>> = {}
-  if (f.name.trim().length < 2) e.name = "Enter the patient's name."
+  if (f.name.trim().length < 2) e.name = f.forWho === 'me' ? 'Enter your name.' : "Enter the patient's name."
   const age = Number(f.age)
   if (!f.age.trim() || !Number.isInteger(age) || age < 0 || age > 120) e.age = 'Enter the age in years, from 0 to 120.'
   if (!/^[6-9]\d{9}$/.test(f.phone.replace(/^\+?91(?=\d{10}$)/, '').replace(/\s/g, ''))) e.phone = 'Enter a 10 digit Indian mobile number.'
@@ -60,7 +60,7 @@ export function Book() {
   const heading: Record<Step, string> = {
     reason: 'What do you need help with?',
     doctor: 'Who would you like to see?',
-    time: doctor ? `When suits you? ${doctor.name} has these slots` : 'When suits you?',
+    time: doctor ? `When would you like to see ${doctor.name}?` : 'When would you like to come?',
     details: 'Who is the visit for?',
     review: 'Is everything right?',
     done: 'Your visit is booked',
@@ -68,7 +68,7 @@ export function Book() {
   const at = steps.indexOf(step)
 
   return (
-    <main id="main" className="wrap pt-6 pb-20 md:pt-10">
+    <main id="main" className="wrap pb-20 md:pt-10">
       <div className="book">
         <div className="book-main">
           {step !== 'done' && (
@@ -78,6 +78,7 @@ export function Book() {
                   {i < at ? <button type="button" onClick={() => to({ step: s })}>{names[s]}</button> : <span>{names[s]}</span>}
                 </li>
               ))}
+              <li className="steps-count">{at + 1} of 5</li>
             </ol>
           )}
           <h1 ref={title} tabIndex={-1} className="h1 mt-6 max-w-[18ch] outline-none">{heading[step]}</h1>
@@ -144,10 +145,10 @@ export function Book() {
           <aside className="book-side" aria-label="Your choices so far">
             <h2 className="text-lg font-extrabold">Your visit</h2>
             <dl>
-              <div><dt>Reason</dt><dd>{area?.label ?? 'Not chosen'}</dd></div>
-              <div><dt>Doctor</dt><dd>{doctor ? `${doctor.name}, room ${doctor.room}` : 'Not chosen'}</dd></div>
-              <div><dt>Time</dt><dd>{slot ? `${dayName(slot.time, true)}, ${clock(slot.time)}` : 'Not chosen'}</dd></div>
-              <div><dt>Fee at the clinic</dt><dd>{doctor ? rupees(doctor.fee) : 'Depends on the doctor'}</dd></div>
+              <div data-empty={!area || undefined}><dt>Reason</dt><dd>{area?.label ?? 'Not chosen'}</dd></div>
+              <div data-empty={!doctor || undefined}><dt>Doctor</dt><dd>{doctor ? `${doctor.name}, room ${doctor.room}` : 'Not chosen'}</dd></div>
+              <div data-empty={!slot || undefined}><dt>Time</dt><dd>{slot ? `${dayName(slot.time, true)}, ${clock(slot.time)}` : 'Not chosen'}</dd></div>
+              <div data-empty={!doctor || undefined}><dt>Fee at the clinic</dt><dd>{doctor ? rupees(doctor.fee) : 'Depends on the doctor'}</dd></div>
             </dl>
             <p className="note">This is a demo. Nothing you enter is sent.</p>
           </aside>

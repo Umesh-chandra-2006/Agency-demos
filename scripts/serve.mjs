@@ -11,6 +11,7 @@ const cache = new Map()
 http
   .createServer((req, res) => {
     const url = decodeURIComponent(req.url.split('?')[0])
+    if (url === '/robots.txt') return res.writeHead(404).end()
     if (!url.startsWith(BASE)) return res.writeHead(302, { location: BASE }).end()
     let file = path.join(dist, url.slice(BASE.length))
     let code = 200

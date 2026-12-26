@@ -1,0 +1,6 @@
+{
+  "name": "@demos/gallery",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@fontsource-variable/epilogue": "^6.0.0" }
+}

@@ -6,8 +6,8 @@ import { Icon, Page } from '../ui'
 const items = ['Old reports and scans', 'Medicines you take, or a photo of them', 'Glasses and hearing aid', 'Vaccination card, for children', 'Someone to come with you, if that helps']
 const ways = [
   ['By bus', 'Get down at the Flower Market stop. Walk past the banana stalls and turn left at the water tank. It takes 4 minutes.'],
-  ['By auto', 'Ask for the side gate on Tank Road. It has a ramp and a covered drop-off.'],
-  ['By car or bike', 'Bike parking is in front. Cars can park behind the market for a small fee.'],
+  ['By auto', 'Ask for the side gate on Tank Road. The drop-off is covered and has a ramp.'],
+  ['By car or bike', 'Bike parking is in front. Cars can use the paid parking behind the market.'],
 ]
 
 export function Visit() {
