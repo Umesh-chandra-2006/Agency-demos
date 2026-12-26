@@ -1,6 +1,6 @@
 # Progress
 
-**Exact next step:** gym (PLAN.md section 4). Check the palette, then build the 3D bar and plan builder.
+**Exact next step:** hotel (PLAN.md section 6). Check the palette, then build the walk up the hill with GSAP ScrollTrigger.
 
 | Order | Site | Status |
 |---|---|---|
@@ -9,7 +9,7 @@
 | 3 | Restaurant | Done |
 | 4 | Real estate | Done |
 | 5 | Boutique | Done |
-| 6 | Gym | |
+| 6 | Gym | Done |
 | 7 | Hotel | |
 | 8 | Gallery, final polish | |
 
@@ -23,6 +23,9 @@
 | Real estate flats, flat, emi, compare, around, visit | 100 | 100 | 100 | 100 |
 | Restaurant home, menu, tables, order, about | 100, 98, 98, 99, 100 | 100 | 100 | 100 |
 | Boutique home, shop, piece, outfit, size, wishlist, bag | 100 | 100 | 100 | 100 |
+| Gym home, with 3D running (first score was 75: fewer shader types, plates built one at a time) | 90 to 93 | 100 | 100 | 100 |
+| Gym plans, with 3D running (first score was 74) | 97 | 100 | 100 | 100 |
+| Gym timetable, trial, floor | 100 | 100 | 100 | 100 |
 
 ## How each demo is finished
 

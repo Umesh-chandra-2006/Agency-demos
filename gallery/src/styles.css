@@ -83,6 +83,11 @@
   .peek-form fieldset { display: flex; flex-wrap: wrap; margin-bottom: 1rem; } .peek-form legend { font-weight: 600; margin-bottom: .25rem; } .peek-form label { position: relative; width: 2.75rem; height: 2.75rem; cursor: pointer; } .peek-form input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
   .peek-form label > span { position: absolute; inset: .3rem; border-radius: 99px; pointer-events: none; } .peek-form input:checked + span { outline: 3px solid #25206b; outline-offset: 2px; } .peek-form input:focus-visible + span { outline: 3px solid #c70f62; outline-offset: 4px; }
   .peek-form button { display: block; min-height: 2.75rem; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
+
+  .band-gym { background: #d4d8da; color: #17191c; } .band-gym .open { background: #c8202b; color: #fff; border-radius: 3px; }
+  .peek-bar svg { width: 100%; } .peek-bar rect { transition: transform 380ms cubic-bezier(.23, 1, .32, 1), opacity 200ms ease; } .peek-bar > p { font-size: 1.15rem; margin-block: .75rem 1rem; font-variant-numeric: tabular-nums; } .peek-bar > p b { font-size: 1.9rem; margin-right: .5rem; }
+  .peek-bar ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; } .peek-bar button { width: 100%; min-height: 4.4rem; border-radius: 4px; font-weight: 600; line-height: 1.2; box-shadow: inset 0 -.4rem 0 rgb(23 25 28 / .28); transition: transform 130ms ease; } .peek-bar button b { display: block; font-size: 1.5rem; } .peek-bar button[aria-pressed='true'] { outline: 3px solid #17191c; outline-offset: 2px; } .peek-bar button:active { transform: scale(.96); }
+  @media (max-width: 480px) { .peek-bar button { font-size: .9rem; } }
 }
 
 @media (prefers-reduced-motion: reduce) {

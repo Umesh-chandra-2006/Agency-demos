@@ -19,7 +19,13 @@
   "lamp": "#FFC766",
   "lilac": "#DCD3F2",
   "bindigo": "#25206B",
-  "rani": "#C70F62"
+  "rani": "#C70F62",
+  "chalk": "#D4D8DA",
+  "rubber": "#17191C",
+  "red": "#C8202B",
+  "blue": "#1C4FB4",
+  "yellow": "#F4C400",
+  "green": "#14773A"
  },
  "pairs": [
   [
@@ -110,6 +116,31 @@
   [
    "white",
    "rani",
+   "text"
+  ],
+  [
+   "rubber",
+   "chalk",
+   "text"
+  ],
+  [
+   "white",
+   "red",
+   "text"
+  ],
+  [
+   "white",
+   "blue",
+   "text"
+  ],
+  [
+   "rubber",
+   "yellow",
+   "text"
+  ],
+  [
+   "white",
+   "green",
    "text"
   ]
  ]

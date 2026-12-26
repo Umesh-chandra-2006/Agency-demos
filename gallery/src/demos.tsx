@@ -3,6 +3,7 @@ import { ClinicPeek } from './peeks/Clinic'
 import { RestaurantPeek } from './peeks/Restaurant'
 import { RealEstatePeek } from './peeks/RealEstate'
 import { BoutiquePeek } from './peeks/Boutique'
+import { GymPeek } from './peeks/Gym'
 
 export type Demo = { id: string; name: string; kind: string; line: string; try: string; className: string; peek: ReactNode }
 
@@ -43,5 +44,14 @@ export const demos: Demo[] = [
     try: 'Change the cloth',
     className: 'band-boutique',
     peek: <BoutiquePeek />,
+  },
+  {
+    id: 'gym',
+    name: 'Dhakka',
+    kind: 'Strength gym, Pune',
+    line: 'Members load a 3D bar with classes and coaching, see the price and book a free first class.',
+    try: 'Load the bar',
+    className: 'band-gym',
+    peek: <GymPeek />,
   },
 ]

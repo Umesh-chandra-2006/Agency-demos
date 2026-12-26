@@ -1,0 +1,12 @@
+{
+  "name": "@demos/gym",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/saira": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0"
+  }
+}

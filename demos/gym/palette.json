@@ -1,0 +1,9 @@
+{
+  "colors": { "chalk": "#D4D8DA", "dust": "#E9EBEC", "white": "#FFFFFF", "rubber": "#17191C", "steel": "#4C5359", "rim": "#6C757C", "red": "#C8202B", "blue": "#1C4FB4", "yellow": "#F4C400", "green": "#14773A", "mat": "#24282C", "ash": "#B9C0C5", "error": "#A5121C" },
+  "pairs": [
+    ["rubber", "chalk", "text"], ["steel", "chalk", "text"], ["rubber", "dust", "text"], ["steel", "dust", "text"], ["rubber", "white", "text"], ["steel", "white", "text"],
+    ["white", "rubber", "text"], ["ash", "rubber", "text"], ["yellow", "rubber", "text"], ["white", "mat", "text"], ["ash", "mat", "text"],
+    ["white", "red", "text"], ["white", "blue", "text"], ["rubber", "yellow", "text"], ["white", "green", "text"], ["error", "chalk", "text"], ["error", "white", "text"], ["error", "dust", "text"],
+    ["rim", "white", "ui"], ["rim", "dust", "ui"], ["rubber", "chalk", "ui"]
+  ]
+}
