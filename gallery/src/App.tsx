@@ -20,15 +20,16 @@ export function App({ path }: { path: string }) {
           </div>
         ) : (
           <>
-            <div className="intro">
-              <h1>Websites you can try before you ask for one</h1>
-              <p>Each demo below is a complete, working site for an invented Indian business. Open it on your phone, press everything, and see what your customers would get.</p>
+            <div className="intro intro-home">
+              <div><h1>Websites you can try before you ask for one</h1>
+              <p>Each demo below is a complete, working site for an invented Indian business. Open it on your phone, press everything, and see what your customers would get.</p></div>
+              <nav aria-label="Demos"><ul className="index">{demos.map((d) => <li key={d.id}><a href={`#${d.id}`} className={d.className}><b>{d.name}</b><span>{d.kind}</span></a></li>)}</ul></nav>
             </div>
             {demos.map((d) => (
               <section key={d.id} id={d.id} className={`band ${d.className}`} aria-labelledby={d.id + '-name'}>
                 <div className="band-text">
-                  <p className="kind">{d.kind}</p>
                   <h2 id={d.id + '-name'}>{d.name}</h2>
+                  <p className="kind">{d.kind}</p>
                   <p>{d.line}</p>
                   <a className="open" href={`${base}${d.id}/`}>Open the {d.id === 'realestate' ? 'real estate' : d.id} demo</a>
                 </div>

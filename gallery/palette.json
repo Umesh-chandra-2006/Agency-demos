@@ -25,7 +25,11 @@
   "red": "#C8202B",
   "blue": "#1C4FB4",
   "yellow": "#F4C400",
-  "green": "#14773A"
+  "green": "#14773A",
+  "plum": "#46304F",
+  "mist": "#F4F4F7",
+  "wool": "#F0D58A",
+  "deep": "#222B35"
  },
  "pairs": [
   [
@@ -141,6 +145,16 @@
   [
    "white",
    "green",
+   "text"
+  ],
+  [
+   "mist",
+   "plum",
+   "text"
+  ],
+  [
+   "deep",
+   "wool",
    "text"
   ]
  ]

@@ -22,10 +22,15 @@ def lift(s):
     with s.page(1440) as p:
         p.locator('.peek-bar button').nth(1).click(); p.locator('.peek-bar button').nth(2).click(); s.ok('140 kg ₹4,000' in p.locator('.peek-bar p').inner_text(), 'bar loads: ' + p.locator('.peek-bar p').inner_text()); p.wait_for_timeout(500); p.locator('#gym').screenshot(path=SHOTS / 'gallery-gym.png')
 
+def hill(s):
+    with s.page(1440) as p:
+        s.ok(p.locator('.index a').count() == 6, 'six demos in the index'); p.locator('.index a', has_text='Kohra').click(); p.wait_for_timeout(1500); s.ok(0 <= p.locator('#hotel').bounding_box()['y'] + 1 and p.locator('#hotel').bounding_box()['y'] < 500, 'index jumps')
+        r = p.locator('.peek-hill input'); p.locator('#hotel').screenshot(path=SHOTS / 'gallery-hotel.png'); r.focus(); p.keyboard.press('End'); s.ok('9:00 pm' in p.locator('.peek-hill b').inner_text(), 'slides to night: ' + p.locator('.peek-hill b').inner_text()); p.locator('#hotel').screenshot(path=SHOTS / 'gallery-hotel-night.png'); p.keyboard.press('Home'); s.ok('6:10 am' in p.locator('.peek-hill b').inner_text(), 'dawn'); p.locator('#hotel').screenshot(path=SHOTS / 'gallery-hotel-dawn.png')
+
 def states(s):
     with s.page(390, 'missing-404/') as p: s.ok('does not exist' in p.locator('h1').inner_text(), '404 page')
     # a demo's bar links back here
     with s.page(390, 'clinic/') as p:
         p.locator('.demo-bar-home').click(); s.ok(p.url == s.url, 'demo bar returns to gallery')
 
-run('gallery', flows, peeks, cloth, lift, states)
+run('gallery', flows, peeks, cloth, lift, hill, states)

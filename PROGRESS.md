@@ -1,6 +1,6 @@
 # Progress
 
-**Exact next step:** hotel (PLAN.md section 6). Check the palette, then build the walk up the hill with GSAP ScrollTrigger.
+**Exact next step:** none, all six demos and the gallery are finished. When you are ready: fill in `shared/agency.config.ts` to show the contact buttons, then push and turn on GitHub Pages.
 
 | Order | Site | Status |
 |---|---|---|
@@ -10,15 +10,15 @@
 | 4 | Real estate | Done |
 | 5 | Boutique | Done |
 | 6 | Gym | Done |
-| 7 | Hotel | |
-| 8 | Gallery, final polish | |
+| 7 | Hotel | Done |
+| 8 | Gallery, final polish | Done |
 
 ## Lighthouse, mobile, production build on this PC
 
 | Page | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
 | Clinic home, book, doctors, doctor, treatments, visit | 100 | 100 | 100 | 100 |
-| Gallery with clinic and restaurant | 100 | 100 | 100 | 100 |
+| Gallery with all six demos | 100 | 100 | 100 | 100 |
 | Real estate home (with 3D running; first score was 82, fixed by splitting the 3D start-up) | 98 to 99 | 100 | 100 | 100 |
 | Real estate flats, flat, emi, compare, around, visit | 100 | 100 | 100 | 100 |
 | Restaurant home, menu, tables, order, about | 100, 98, 98, 99, 100 | 100 | 100 | 100 |
@@ -26,6 +26,19 @@
 | Gym home, with 3D running (first score was 75: fewer shader types, plates built one at a time) | 90 to 93 | 100 | 100 | 100 |
 | Gym plans, with 3D running (first score was 74) | 97 | 100 | 100 | 100 |
 | Gym timetable, trial, floor | 100 | 100 | 100 | 100 |
+| Hotel home (first score was 97), rooms, room, dates (first score was 96, layout shift from the stand-in font), days, stay, here | 100 | 100 | 100 | 100 |
+
+## Final test run
+
+| Suite | Checks passed | Problems |
+|---|---|---|
+| clinic | 196 | 0 |
+| restaurant | 170 | 0 |
+| real estate | 293 | 0 |
+| boutique | 431 | 0 |
+| gym | 244 | 0 |
+| hotel | 337 | 0 |
+| gallery | 46 | 0 |
 
 ## How each demo is finished
 

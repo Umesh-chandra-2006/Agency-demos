@@ -4,9 +4,13 @@
 @import '@fontsource/alegreya-sans/latin-500.css';
 @import '@fontsource/alegreya-sans/latin-700.css';
 
+/* Stand-ins with the real fonts' widths, so lines break in the same place before those arrive. */
+@font-face { font-family: 'Sans stand-in'; src: local('Arial'), local('Roboto'); size-adjust: 87%; }
+@font-face { font-family: 'Serif stand-in'; src: local('Georgia'), local('Noto Serif'), local('Times New Roman'); size-adjust: 90%; }
+
 @theme {
-  --font-sans: 'Alegreya Sans', 'Trebuchet MS', sans-serif;
-  --font-serif: 'Alegreya Variable', Georgia, serif;
+  --font-sans: 'Alegreya Sans', 'Sans stand-in', sans-serif;
+  --font-serif: 'Alegreya Variable', 'Serif stand-in', Georgia, serif;
   --color-fog: #e4e5ea;
   --color-mist: #f4f4f7;
   --color-slate: #34404c;
@@ -53,7 +57,7 @@
   .logo { font-family: var(--font-serif); font-weight: 700; font-size: 1.55rem; min-height: 2.75rem; display: inline-flex; align-items: center; } .head .logo { margin-right: auto; }
   #nav { display: flex; gap: 1.5rem; } #nav a { font-weight: 500; min-height: 2.75rem; display: inline-flex; align-items: center; } #nav a:hover { text-decoration: underline; text-underline-offset: 6px; } #nav a[aria-current] { color: var(--color-burans); font-weight: 700; }
   .burger { display: none; font-weight: 700; min-height: 2.75rem; }
-  @media (max-width: 899px) { .head-in { gap: 0 1rem; } .head .logo { font-size: 1.4rem; white-space: nowrap; } .head .btn { padding-inline: .8rem; white-space: nowrap; } .burger { display: inline-flex; align-items: center; } #nav { display: none; order: 9; width: 100%; flex-direction: column; gap: 0; padding-bottom: .75rem; } #nav[data-open] { display: flex; } }
+  @media (max-width: 899px) { .head-in { gap: 0 1rem; } .head .logo { font-size: 1.4rem; white-space: nowrap; } .head .btn { padding-inline: .8rem; white-space: nowrap; } .burger { display: inline-flex; align-items: center; } #nav { display: none; order: 9; width: 100%; flex-direction: column; gap: 0; padding-bottom: .75rem; } #nav[data-open] { display: flex; } .head-in:not(:has([data-open])) { flex-wrap: nowrap; } }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 3rem; padding: .35rem 1.5rem .45rem; border-radius: 9px; font-weight: 700; font-size: 1.15rem; transition: transform 140ms var(--ease-out), background-color 160ms ease; }
   .btn:active:not(:disabled) { transform: scale(.98); } .btn:disabled { opacity: .7; } .btn-small { min-height: 2.75rem; padding-inline: 1.1rem; }
