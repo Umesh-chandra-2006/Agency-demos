@@ -50,6 +50,18 @@
   .peek-clinic-card { background: #fff; border-radius: 16px; padding: 1rem 1.3rem; width: min(100%, 24rem); min-height: 8.2rem; }
   .peek-clinic-card b { font-size: 1.3rem; }
   .peek-clinic-urgent { font-weight: 700; }
+
+  .band-restaurant { background: #f7b917; color: #2b120c; }
+  .band-restaurant h2 { color: #8c0f17; }
+  .band-restaurant .open { background: #b3161f; color: #fff; border-radius: 3px; }
+  .peek-leaf svg { width: 100%; }
+  .peek-dish { opacity: 0; transition: transform 260ms cubic-bezier(.23, 1, .32, 1), opacity 160ms ease; }
+  .peek-dish[data-on] { opacity: 1; }
+  .peek-leaf ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-top: 1rem; }
+  .peek-leaf button { width: 100%; min-height: 3.4rem; display: flex; align-items: center; gap: .5rem; padding: .25rem .6rem .25rem .25rem; background: #fff; border-radius: 3px; font-size: .92rem; font-weight: 600; text-align: left; line-height: 1.15; cursor: pointer; }
+  .peek-leaf button svg { width: 2.6rem; flex-shrink: 0; }
+  .peek-leaf button[aria-pressed='true'] { background: #0e5a34; color: #fff; }
+  @media (max-width: 599px) { .peek-leaf ul { grid-template-columns: 1fr 1fr; } }
 }
 
 @media (prefers-reduced-motion: reduce) {

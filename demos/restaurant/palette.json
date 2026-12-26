@@ -1,0 +1,9 @@
+{
+  "colors": { "turmeric": "#F7B917", "chilli": "#B3161F", "chillidark": "#8C0F17", "leaf": "#0E5A34", "leafdeep": "#0A4527", "steel": "#DCE1E3", "tamarind": "#2B120C", "bark": "#5A3A24", "white": "#FFFFFF", "rim": "#7C6A5E" },
+  "pairs": [
+    ["tamarind", "turmeric", "text"], ["bark", "turmeric", "text"], ["chillidark", "turmeric", "text"], ["white", "chilli", "text"], ["white", "chillidark", "text"],
+    ["turmeric", "chilli", "large"], ["white", "leaf", "text"], ["turmeric", "leaf", "text"], ["white", "leafdeep", "text"], ["turmeric", "leafdeep", "text"],
+    ["tamarind", "steel", "text"], ["bark", "steel", "text"], ["chilli", "steel", "text"], ["leaf", "steel", "text"], ["tamarind", "white", "text"], ["bark", "white", "text"],
+    ["chilli", "white", "text"], ["leaf", "white", "text"], ["white", "tamarind", "text"], ["turmeric", "tamarind", "text"], ["rim", "white", "ui"], ["rim", "steel", "ui"]
+  ]
+}

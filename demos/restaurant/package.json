@@ -1,0 +1,6 @@
+{
+  "name": "@demos/restaurant",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@fontsource/rozha-one": "^6.0.0", "@fontsource/mukta": "^6.0.0" }
+}
