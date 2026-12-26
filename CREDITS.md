@@ -5,6 +5,7 @@ All artwork not listed here (body map, sketch maps, icons, logos) was drawn in c
 | Used in | Item | Source | Licence |
 |---|---|---|---|
 | Clinic | Atkinson Hyperlegible Next | Fontsource | SIL Open Font Licence 1.1 |
+| Restaurant | Rozha One, Mukta | Fontsource | SIL Open Font Licence 1.1 |
 | Gallery | Epilogue | Fontsource | SIL Open Font Licence 1.1 |
 | All | React, Vite, Tailwind CSS | npm | MIT |
 

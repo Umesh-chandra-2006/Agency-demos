@@ -1,5 +1,6 @@
 """Small helpers for browser tests: one server, one browser, always closed."""
-import contextlib, os, subprocess, sys, time, urllib.request
+import contextlib, os, shutil, socket, subprocess, sys, tempfile, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -11,22 +12,60 @@ SIZES = {390: 844, 768: 1024, 1440: 900}
 SETTLE = "document.getAnimations().forEach(a => { try { if (a.effect.getComputedTiming().iterations !== Infinity) a.finish() } catch {} })"
 AXE = ROOT / 'node_modules/axe-core/axe.min.js'
 
-@contextlib.contextmanager
-def site(demo):
-    SHOTS.mkdir(exist_ok=True)
+def free_port():
+    with socket.socket() as k: k.bind(('127.0.0.1', 0)); return k.getsockname()[1]
+
+def chrome_path():
+    for v in ('PROGRAMFILES', 'PROGRAMFILES(X86)', 'LOCALAPPDATA'):
+        f = Path(os.environ.get(v, '')) / 'Google/Chrome/Application/chrome.exe'
+        if f.exists(): return str(f)
+    return shutil.which('google-chrome') or shutil.which('chrome') or sys.exit('Chrome not found')
+
+def up(url):
+    for _ in range(100):
+        try: urllib.request.urlopen(url, timeout=1); return
+        except urllib.error.HTTPError: return
+        except Exception: time.sleep(.1)
+    raise SystemExit(f'{url} did not start')
+
+def run(demo, *parts, workers=3):
+    """Runs independent parts side by side, each in its own session of ONE browser, against ONE server.
+    A part is a function taking a Site. `python tests/x.py 390` runs only parts whose name contains 390."""
+    want = sys.argv[1:]
+    todo = []
+    for f in parts:
+        if getattr(f, 'widths', None): todo += [(f'{f.__name__}-{w}', lambda s, f=f, w=w: f(s, w)) for w in f.widths]
+        else: todo.append((f.__name__, f))
+    todo = [t for t in todo if not want or any(x in t[0] for x in want)]
+    SHOTS.mkdir(exist_ok=True); t0 = time.time()
+    dbg = free_port(); prof = tempfile.mkdtemp(prefix='demo-test-')
     srv = subprocess.Popen(['node', str(ROOT / 'scripts/serve.mjs')], stdout=subprocess.DEVNULL)
+    chrome = None
     try:
-        for _ in range(50):
-            try:
-                urllib.request.urlopen(BASE, timeout=1); break
-            except urllib.error.HTTPError: break
-            except Exception: time.sleep(.1)
-        with sync_playwright() as p:
-            b = p.chromium.launch(channel='chrome')
-            try: yield Site(b, demo)
-            finally: b.close()
+        # Started directly: an idle Playwright parent would attach to every page and stall it.
+        chrome = subprocess.Popen([chrome_path(), '--headless=new', f'--remote-debugging-port={dbg}', f'--user-data-dir={prof}', '--no-first-run',
+            '--no-default-browser-check', '--disable-extensions', '--disable-background-networking', '--disable-renderer-backgrounding',
+            '--disable-backgrounding-occluded-windows', '--force-color-profile=srgb', '--hide-scrollbars', 'about:blank'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        up(BASE); up(f'http://127.0.0.1:{dbg}/json/version')
+        def work(t):
+            name, fn = t; t1 = time.time()
+            with sync_playwright() as q:
+                s = Site(q.chromium.connect_over_cdp(f'http://127.0.0.1:{dbg}'), demo)
+                try: fn(s)
+                except Exception as e: s.problems.append(f'{name} STOPPED: {str(e)[:400]}')
+            s.time = f'{name} {time.time() - t1:.0f}s'
+            return s
+        with ThreadPoolExecutor(workers) as ex: done = list(ex.map(work, todo))
     finally:
-        srv.terminate(); srv.wait()
+        if chrome: chrome.terminate(); chrome.wait()
+        srv.terminate(); srv.wait(); time.sleep(.3); shutil.rmtree(prof, ignore_errors=True)
+    probs = list(dict.fromkeys(x for s in done for x in s.problems))
+    print(f'{sum(s.passed for s in done)} checks passed, {len(probs)} problems in {time.time() - t0:.0f}s ({", ".join(s.time for s in done)})')
+    for x in probs: print(' -', x)
+    sys.exit(1 if probs or not done else 0)
+
+def each_width(f):
+    f.widths = list(SIZES); return f
 
 class Site:
     def __init__(self, browser, demo):
@@ -49,7 +88,7 @@ class Site:
         try: yield pg
         except Exception as e:
             self.problems.append(f'{width} {path} FAILED: {str(e)[:500]}')
-            pg.screenshot(path=SHOTS / f'{self.demo}-fail-{len(self.problems)}.png')
+            pg.screenshot(path=SHOTS / f'{self.demo}-fail-{width}-{len(self.problems)}.png')
         finally: ctx.close()
 
     def shot(self, pg, name, full=False):
@@ -74,8 +113,3 @@ class Site:
         pg.add_script_tag(path=str(AXE))
         bad = pg.evaluate("axe.run(document, {runOnly: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}).then(r => r.violations.map(v => v.id + ' x' + v.nodes.length + ' ' + v.nodes[0].target.join(' ') + ' | ' + (v.nodes[0].any[0]?.message || '').slice(0, 160)))")
         self.ok(not bad, f'{name}: axe {bad}')
-
-    def report(self):
-        print(f'{self.passed} checks passed, {len(self.problems)} problems')
-        for p in dict.fromkeys(self.problems): print(' -', p)
-        sys.exit(1 if self.problems else 0)

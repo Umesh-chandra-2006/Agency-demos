@@ -35,6 +35,7 @@
 
 @layer components {
   .wrap { width: min(100% - 2rem, 82rem); margin-inline: auto; }
+  main { min-height: 100svh; }
   .sign { font-family: var(--font-sign); font-weight: 400; line-height: 1; letter-spacing: -.005em; }
   .skip { position: absolute; left: 1rem; top: -5rem; z-index: 60; background: var(--color-tamarind); color: #fff; padding: .7rem 1.2rem; }
   .skip:focus { top: .5rem; }
