@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.ssr/
+.shots/
+.lighthouse/
+*.log
+.DS_Store
+# third-party Claude skills: reinstall from skills-lock.json
+.claude/

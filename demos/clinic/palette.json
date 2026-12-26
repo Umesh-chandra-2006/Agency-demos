@@ -1,0 +1,9 @@
+{
+  "colors": { "scrubs": "#BFE3D3", "white": "#FFFFFF", "ink": "#12323A", "beet": "#A3174F", "steel": "#E3ECEA", "soft": "#3A555B", "rim": "#5E7F80", "beetdark": "#7F0F3C" },
+  "pairs": [
+    ["ink", "scrubs", "text"], ["ink", "white", "text"], ["ink", "steel", "text"],
+    ["soft", "scrubs", "text"], ["soft", "white", "text"], ["soft", "steel", "text"],
+    ["beet", "white", "text"], ["beet", "scrubs", "text"], ["beet", "steel", "text"], ["white", "beet", "text"], ["white", "beetdark", "text"], ["white", "ink", "text"], ["scrubs", "ink", "text"],
+    ["rim", "white", "ui"], ["rim", "scrubs", "ui"], ["beet", "scrubs", "ui"]
+  ]
+}
