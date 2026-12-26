@@ -1,6 +1,6 @@
 # Progress
 
-**Exact next step:** import the GitHub repo in Vercel and press Deploy. Still open: the agency name and WhatsApp number in `shared/agency.config.ts`. Sites now build for the domain root, which is what Vercel needs.
+**Exact next step:** import the GitHub repo in Vercel and press Deploy. Still open: the agency name in `shared/agency.config.ts`. Sites now build for the domain root, which is what Vercel needs.
 
 | Order | Site | Status |
 |---|---|---|

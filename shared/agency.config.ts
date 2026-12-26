@@ -9,7 +9,7 @@ export const agency = {
   /** Example: hello@yourdomain.in */
   email: 'thirumaniumeshchandra2006@gmail.com',
   /** Digits only, with country code. Example: 919800000000 */
-  whatsapp: '',
+  whatsapp: '916303336036',
 }
 
 export const hasContact = Boolean(agency.email || agency.whatsapp)
