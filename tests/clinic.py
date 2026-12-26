@@ -10,7 +10,7 @@ def book(p, name='Kavitha', age='34', phone='98400 12345'):
     p.get_by_role('button', name='Check my booking').click()
 
 @each_width
-def flows(s, w):
+def flow1(s, w):
     # body map to confirmed booking
     with s.page(w) as p:
         s.shot(p, f'home-{w}')
@@ -31,6 +31,9 @@ def flows(s, w):
         p.locator('.ticket').wait_for(); s.shot(p, f'done-{w}'); s.layout(p, f'done {w}')
         with p.expect_download() as d: p.get_by_role('button', name='Add to calendar').click()
         s.ok('BEGIN:VEVENT' in Path(d.value.path()).read_text(), 'calendar file')
+
+@each_width
+def flow2(s, w):
     # list version, back view
     with s.page(w) as p:
         p.get_by_role('button', name='Use a list').click()
@@ -40,6 +43,9 @@ def flows(s, w):
         s.shot(p, f'list-{w}'); s.layout(p, f'list {w}')
         p.get_by_role('button', name='Use the body map').click(); p.get_by_role('button', name='See the back').click()
         p.wait_for_timeout(500); p.locator('[data-area=lowerback]').click(); s.shot(p, f'back-{w}')
+
+@each_width
+def flow3(s, w):
     # every other page
     for path in ('doctors/', 'doctors/meera/', 'treatments/?open=physio-knee', 'visit/', 'book/', 'book/?step=time&doctor=arun'):
         with s.page(w, path) as p:
@@ -63,6 +69,8 @@ def states(s):
             else:
                 p.locator('.slot-grid .slot:not(:disabled)').first.click(); p.get_by_role('button', name='Continue with').click()
                 s.ok(p.locator('#name').input_value() == 'Kavitha', 'details kept after losing a slot')
+
+def more(s):
     with s.page(1440, 'doctors/') as p:
         p.select_option('#area', 'chest'); p.get_by_label('Kannada').check(force=True)
         p.get_by_text('No doctor matches').wait_for(); s.shot(p, 'state-nomatch'); s.layout(p, 'no match')
@@ -81,4 +89,4 @@ def states(s):
         p.get_by_role('link', name='Treatments', exact=True).first.click(); p.go_back()
         s.ok(p.locator('#ask').is_visible(), 'back button')
 
-run('clinic', flows, states)
+run('clinic', flow1, flow2, flow3, states, more)

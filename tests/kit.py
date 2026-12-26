@@ -28,7 +28,7 @@ def up(url):
         except Exception: time.sleep(.1)
     raise SystemExit(f'{url} did not start')
 
-def run(demo, *parts, workers=3):
+def run(demo, *parts, workers=5):
     """Runs independent parts side by side, each in its own session of ONE browser, against ONE server.
     A part is a function taking a Site. `python tests/x.py 390` runs only parts whose name contains 390."""
     want = sys.argv[1:]
@@ -44,11 +44,16 @@ def run(demo, *parts, workers=3):
     try:
         # Started directly: an idle Playwright parent would attach to every page and stall it.
         chrome = subprocess.Popen([chrome_path(), '--headless=new', f'--remote-debugging-port={dbg}', f'--user-data-dir={prof}', '--no-first-run',
-            '--no-default-browser-check', '--disable-extensions', '--disable-background-networking', '--disable-renderer-backgrounding',
+            '--no-default-browser-check', '--disable-extensions', '--disable-component-extensions-with-background-pages', '--disable-default-apps', '--disable-background-networking', '--disable-renderer-backgrounding',
             '--disable-backgrounding-occluded-windows', '--force-color-profile=srgb', '--hide-scrollbars', 'about:blank'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         up(BASE); up(f'http://127.0.0.1:{dbg}/json/version')
-        def work(t):
+        def work(t, tries=2):
             name, fn = t; t1 = time.time()
+            try: return attempt(name, fn, t1)
+            except Exception as e:  # only a failed connection lands here, failed checks are recorded in the part
+                if tries: return work(t, tries - 1)
+                raise e
+        def attempt(name, fn, t1):
             with sync_playwright() as q:
                 s = Site(q.chromium.connect_over_cdp(f'http://127.0.0.1:{dbg}'), demo)
                 try: fn(s)
@@ -63,6 +68,14 @@ def run(demo, *parts, workers=3):
     print(f'{sum(s.passed for s in done)} checks passed, {len(probs)} problems in {time.time() - t0:.0f}s ({", ".join(s.time for s in done)})')
     for x in probs: print(' -', x)
     sys.exit(1 if probs or not done else 0)
+
+def swipe(p, x, y, dy, dx=0):
+    """A real finger drag, so scrolling and gestures compete as they do on a phone."""
+    c = p.context.new_cdp_session(p)
+    c.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': x, 'y': y}]})
+    for k in range(1, 13):
+        c.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': x + dx * k / 12, 'y': y + dy * k / 12}]}); p.wait_for_timeout(16)
+    c.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}); p.wait_for_timeout(400)
 
 def each_width(f):
     f.widths = list(SIZES); return f

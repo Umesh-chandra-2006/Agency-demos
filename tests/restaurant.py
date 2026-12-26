@@ -1,7 +1,7 @@
 from kit import *
 
 @each_width
-def flows(s, w):
+def flow1(s, w):
     # leaf, customiser, order, copy
     with s.page(w, permissions=['clipboard-read', 'clipboard-write']) as p:
         s.shot(p, f'home-{w}'); s.layout(p, f'home {w}')
@@ -21,9 +21,15 @@ def flows(s, w):
         got = p.evaluate('navigator.clipboard.readText()')
         s.ok('*DEMO ORDER' in got and '2 x *Sambar*, ₹180' in got and '₹189*' in got and 'Name: Anu' in got, f'{w} message: {got!r}')
         s.shot(p, f'order-{w}', True); s.layout(p, f'order {w}')
+
+@each_width
+def flow2(s, w):
     with s.page(w) as p:
         p.get_by_role('button', name='Serve me the usual').click(); p.wait_for_timeout(1300)
         s.ok(p.locator('.leaf li').count() == 9, f'{w} usual'); s.shot(p, f'usual-{w}')
+
+@each_width
+def flow3(s, w):
     # menu filters
     with s.page(w, 'menu/') as p:
         s.shot(p, f'menu-{w}', w == 1440); s.layout(p, f'menu {w}')
@@ -36,6 +42,9 @@ def flows(s, w):
         p.locator('.rows .btn').first.click(); s.ok(p.locator('.go-bar').is_visible(), 'order bar')
         p.locator('.row-name').first.click(); p.locator('dialog.custom[open]').wait_for(); p.go_back(); p.wait_for_timeout(150)
         s.ok(p.locator('dialog.custom[open]').count() == 0, 'back closes customiser')
+
+@each_width
+def flow4(s, w):
     # tables
     with s.page(w, 'tables/') as p:
         p.get_by_label('Tomorrow').check(); s.shot(p, f'tables-{w}'); s.layout(p, f'tables {w}')
@@ -44,8 +53,14 @@ def flows(s, w):
         s.shot(p, f'table-pick-{w}', True); s.layout(p, f'table chosen {w}')
         p.fill('#tname', 'Anu'); p.get_by_role('button', name='Book table').click()
         p.get_by_text('is yours').wait_for(); s.shot(p, f'table-done-{w}'); s.layout(p, f'table booked {w}')
+
+@each_width
+def flow5(s, w):
     with s.page(w, 'about/') as p:
         p.get_by_label('milk').check(); s.shot(p, f'about-{w}', True); s.layout(p, f'about {w}')
+
+@each_width
+def flow6(s, w):
     with s.page(w, 'order/') as p: p.get_by_text('Your leaf is empty').wait_for(); s.shot(p, f'empty-{w}'); s.layout(p, f'empty {w}')
 
 def states(s):
@@ -62,6 +77,8 @@ def states(s):
     with s.page(390, 'tables/', state='taken') as p:
         p.get_by_label('Tomorrow').check(); p.locator('.table[data-s=free]').first.click(); p.fill('#tname', 'Anu'); p.get_by_role('button', name='Book table').click()
         p.get_by_text('was just taken').wait_for(); s.shot(p, 'state-taken'); s.layout(p, 'taken')
+
+def more(s):
     with s.page(390, state='nocopy') as p:
         p.get_by_role('button', name='Serve me the usual').click(); p.wait_for_timeout(1200); p.goto(s.url + 'order/')
         p.get_by_role('button', name='Copy message').click(); p.get_by_text('did not allow copying').wait_for(); s.shot(p, 'state-nocopy'); s.layout(p, 'copy blocked')
@@ -73,4 +90,4 @@ def states(s):
         p.locator('.leaf li button').focus(); p.keyboard.press('Enter'); p.locator('dialog.custom[open]').wait_for(); p.keyboard.press('Escape'); p.wait_for_timeout(100); s.ok(p.locator('dialog.custom[open]').count() == 0, 'escape closes')
         for h in p.eval_on_selector_all('a[href^="/agency-demos/restaurant"]', 'els => [...new Set(els.map(e => e.href))]'): s.ok(p.request.get(h).status == 200, f'dead link {h}')
 
-run('restaurant', flows, states)
+run('restaurant', flow1, flow2, flow3, flow4, flow5, flow6, states, more)

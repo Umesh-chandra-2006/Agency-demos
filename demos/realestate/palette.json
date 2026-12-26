@@ -1,0 +1,9 @@
+{
+  "colors": { "sky": "#C4DDEE", "plaster": "#F6F8F9", "teal": "#0B6A70", "ink": "#13294B", "slate": "#435673", "white": "#FFFFFF", "error": "#A3261C", "rim": "#64778F",
+    "navy": "#101A3A", "panel": "#1B284F", "moon": "#E6ECF7", "haze": "#B3C0DA", "lamp": "#FFC766", "nerror": "#FFB4A8", "nrim": "#8394B8", "held": "#8A4B00", "nheld": "#F2B48A" },
+  "pairs": [
+    ["ink", "sky", "text"], ["slate", "sky", "text"], ["teal", "sky", "large"], ["ink", "plaster", "text"], ["slate", "plaster", "text"], ["teal", "plaster", "text"],
+    ["ink", "white", "text"], ["slate", "white", "text"], ["teal", "white", "text"], ["white", "teal", "text"], ["error", "white", "text"], ["error", "plaster", "text"], ["held", "white", "text"], ["held", "plaster", "text"], ["rim", "white", "ui"], ["rim", "plaster", "ui"], ["rim", "sky", "ui"],
+    ["moon", "navy", "text"], ["haze", "navy", "text"], ["lamp", "navy", "text"], ["moon", "panel", "text"], ["haze", "panel", "text"], ["lamp", "panel", "text"], ["navy", "lamp", "text"], ["nerror", "panel", "text"], ["nerror", "navy", "text"], ["nheld", "panel", "text"], ["nheld", "navy", "text"], ["nrim", "navy", "ui"], ["nrim", "panel", "ui"]
+  ]
+}
