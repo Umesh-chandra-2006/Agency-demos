@@ -1,0 +1,8 @@
+{
+  "colors": { "fog": "#E4E5EA", "mist": "#F4F4F7", "white": "#FFFFFF", "slate": "#34404C", "deep": "#222B35", "stone": "#56626E", "burans": "#A81F39", "wool": "#F0D58A", "plum": "#46304F", "night": "#221D38", "haze": "#C9CBDC", "rim": "#717D89", "pine": "#2F5A4A", "error": "#96142C" },
+  "pairs": [
+    ["slate", "fog", "text"], ["deep", "fog", "text"], ["stone", "fog", "text"], ["burans", "fog", "text"], ["slate", "mist", "text"], ["stone", "mist", "text"], ["burans", "mist", "text"], ["slate", "white", "text"], ["stone", "white", "text"], ["burans", "white", "text"],
+    ["white", "burans", "text"], ["white", "slate", "text"], ["wool", "slate", "text"], ["deep", "wool", "text"], ["white", "plum", "text"], ["wool", "plum", "text"], ["haze", "plum", "text"], ["fog", "night", "text"], ["haze", "night", "text"], ["wool", "night", "text"], ["white", "pine", "text"],
+    ["error", "fog", "text"], ["error", "mist", "text"], ["error", "white", "text"], ["rim", "white", "ui"], ["rim", "mist", "ui"], ["rim", "fog", "ui"]
+  ]
+}

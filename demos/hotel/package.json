@@ -1,0 +1,6 @@
+{
+  "name": "@demos/hotel",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@fontsource-variable/alegreya": "^6.0.0", "@fontsource/alegreya-sans": "^6.0.0", "gsap": "^3.15.1" }
+}

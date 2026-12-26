@@ -1,6 +1,6 @@
 # Credits
 
-All artwork not listed here (body map, dishes, garments, the 3D building and barbell, floor plans, sketch maps, icons, logos) was drawn in code for this project.
+All artwork not listed here (body map, dishes, garments, the 3D building and barbell, the hillside and hotel rooms, floor plans, sketch maps, icons, logos) was drawn in code for this project.
 
 | Used in | Item | Source | Licence |
 |---|---|---|---|
@@ -11,6 +11,8 @@ All artwork not listed here (body map, dishes, garments, the 3D building and bar
 | Boutique | Kalnia, Figtree | Fontsource | SIL Open Font Licence 1.1 |
 | Gym | Saira | Fontsource | SIL Open Font Licence 1.1 |
 | Gym | three.js r188 | npm | MIT |
+| Hotel | Alegreya, Alegreya Sans | Fontsource | SIL Open Font Licence 1.1 |
+| Hotel | GSAP 3.15.1 with ScrollTrigger | npm | Standard "no charge" licence, https://gsap.com/standard-license |
 | Gallery | Epilogue | Fontsource | SIL Open Font Licence 1.1 |
 | All | React, Vite, Tailwind CSS | npm | MIT |
 

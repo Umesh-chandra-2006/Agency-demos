@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+sys.stdout.reconfigure(encoding='utf-8')  # rupee signs on a Windows console
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / '.shots'
 PORT = int(os.environ.get('PORT', 4173))
