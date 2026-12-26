@@ -4,7 +4,7 @@ def flows(s, w):
     with s.page(w) as p:
         s.shot(p, f'home-{w}', full=True); s.layout(p, f'gallery {w}')
         s.ok(p.locator('.logo').bounding_box()['height'] < 50 and p.locator('.cta').first.bounding_box()['height'] < 50, f'{w} header on one line')
-        for h in p.eval_on_selector_all('a.open', 'els => els.map(e => e.href)'):
+        for h in p.eval_on_selector_all('a.open, .inside a, .index a', 'els => els.map(e => e.href)'):
             s.ok(p.request.get(h).status == 200, f'dead link {h}')
         s.ok(p.locator('.cta').count() == 2 and p.locator('.cta').first.get_attribute('href').startswith(('mailto:', 'https://wa.me/')), 'contact buttons work'); s.ok(p.locator('.logo').inner_text() == 'Ping n Pixels' and 'your%20demo%20websites' in p.locator('.cta').first.get_attribute('href'), 'agency name and message')
 
@@ -25,7 +25,7 @@ def lift(s):
 
 def hill(s):
     with s.page(1440) as p:
-        s.ok(p.locator('.index a').count() == 6, 'six demos in the index'); p.locator('.index a', has_text='Kohra').click(); p.wait_for_timeout(1500); s.ok(0 <= p.locator('#hotel').bounding_box()['y'] + 1 and p.locator('#hotel').bounding_box()['y'] < 500, 'index jumps')
+        s.ok(p.locator('.index a').count() == 6, 'six demos in the index'); p.locator('.index a', has_text='Kohra').click(); p.wait_for_load_state('networkidle'); s.ok(p.url == s.url + 'hotel/', 'a name opens the full site'); p.goto(s.url); p.wait_for_load_state('networkidle')
         r = p.locator('.peek-hill input'); p.locator('#hotel').screenshot(path=SHOTS / 'gallery-hotel.png'); r.focus(); p.keyboard.press('End'); s.ok('9:00 pm' in p.locator('.peek-hill b').inner_text(), 'slides to night: ' + p.locator('.peek-hill b').inner_text()); p.locator('#hotel').screenshot(path=SHOTS / 'gallery-hotel-night.png'); p.keyboard.press('Home'); s.ok('6:10 am' in p.locator('.peek-hill b').inner_text(), 'dawn'); p.locator('#hotel').screenshot(path=SHOTS / 'gallery-hotel-dawn.png')
 
 def states(s):

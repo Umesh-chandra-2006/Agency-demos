@@ -30,8 +30,8 @@ export function App({ path }: { path: string }) {
           <>
             <div className="intro intro-home">
               <div><h1>Websites you can try before you ask for one</h1>
-              <p>Each demo below is a complete, working site for an invented Indian business. Open it on your phone, press everything, and see what your customers would get.</p></div>
-              <nav aria-label="Demos"><ul className="index">{demos.map((d) => <li key={d.id}><a href={`#${d.id}`} className={d.className}><b>{d.name}</b><span>{d.kind}</span></a></li>)}</ul></nav>
+              <p>Six complete websites for invented Indian businesses. Pick one to open it, press everything, and see what your customers would get.</p></div>
+              <nav aria-label="Open a full website"><p className="index-t">Open a full website</p><ul className="index">{demos.map((d) => <li key={d.id}><a href={`${base}${d.id}/`} className={d.className}><b>{d.name}</b><span>{d.kind}</span></a></li>)}</ul></nav>
             </div>
             {demos.map((d) => (
               <section key={d.id} id={d.id} className={`band ${d.className}`} aria-labelledby={d.id + '-name'}>
@@ -39,11 +39,12 @@ export function App({ path }: { path: string }) {
                   <h2 id={d.id + '-name'}>{d.name}</h2>
                   <p className="kind">{d.kind}</p>
                   <p>{d.line}</p>
-                  <a className="open" href={`${base}${d.id}/`}>Open the {d.id === 'realestate' ? 'real estate' : d.id} demo</a>
+                  <a className="open" href={`${base}${d.id}/`}>Open the full {d.id === 'realestate' ? 'real estate' : d.id} website</a>
+                  <ul className="inside" aria-label={`Pages inside ${d.name}`}>{d.pages.map(([to, l]) => <li key={to}><a href={`${base}${d.id}/${to}`}>{l}</a></li>)}</ul>
                 </div>
                 <div className="band-peek">
                   {d.peek}
-                  <p className="try">{d.try}</p>
+                  <p className="try">A small preview. {d.try}.</p>
                 </div>
               </section>
             ))}
