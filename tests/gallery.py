@@ -7,10 +7,16 @@ def flows(s, w):
             s.ok(p.request.get(h).status == 200, f'dead link {h}')
         s.ok(p.locator('.cta').count() == 0, 'contact hidden while config is empty')
 
+def peeks(s):
+    with s.page(1440) as p:
+        p.locator('.peek-khidki button').click(); p.locator('.kh-floor', has=p.locator('rect')).first.scroll_into_view_if_needed()
+        p.get_by_role('button', name='Floor 8').focus(); p.keyboard.press('Enter'); s.ok('Floor 8: 3 of 4' in p.locator('.kh-bar p').inner_text(), 'khidki floor')
+        p.wait_for_timeout(500); p.locator('#realestate').screenshot(path=SHOTS / 'gallery-khidki.png'); s.layout(p, 'gallery night')
+
 def states(s):
     with s.page(390, 'missing-404/') as p: s.ok('does not exist' in p.locator('h1').inner_text(), '404 page')
     # a demo's bar links back here
     with s.page(390, 'clinic/') as p:
         p.locator('.demo-bar-home').click(); s.ok(p.url == s.url, 'demo bar returns to gallery')
 
-run('gallery', flows, states)
+run('gallery', flows, peeks, states)

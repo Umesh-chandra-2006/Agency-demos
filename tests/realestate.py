@@ -85,7 +85,7 @@ def states(s):
 def keys(s):
     with s.page(1440, reduced_motion='reduce') as p:
         p.locator(READY).wait_for(timeout=20000)
-        p.get_by_role('button', name='Floor 4').focus(); p.keyboard.press('Enter'); p.locator('.side h1', has_text='Floor 4').wait_for(); p.wait_for_timeout(300)
+        p.get_by_role('button', name='Floor 4').focus(); p.keyboard.press('Enter'); p.locator('.side h1', has_text='Floor 4').wait_for(); p.locator('.on-flat[data-show]').nth(3).wait_for()
         s.ok(p.locator('.on-flat[data-show]').count() == 4, 'reduced motion opens at once')
         p.locator('.side-flat').first.focus(); p.keyboard.press('Enter'); s.ok('Flat 4A' in p.locator('.side h1').inner_text(), 'keyboard flat')
         p.keyboard.press('Escape')

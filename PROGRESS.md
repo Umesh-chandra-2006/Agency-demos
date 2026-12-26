@@ -1,14 +1,14 @@
 # Progress
 
-**Exact next step:** real estate. Data, plans and palette are in `demos/realestate/src`. Write the 3D building and floor drawer, then the pages.
+**Exact next step:** boutique. Lookbook photos come from the Cleveland Museum of Art open access collection (CC0). Check the palette, then build the thrown lookbook and shop.
 
 | Order | Site | Status |
 |---|---|---|
 | 1 | Clinic | Done |
 | 2 | Gallery, basic | Done |
 | 3 | Restaurant | Done |
-| 4 | Real estate | In progress |
-| 5 | Boutique | |
+| 4 | Real estate | Done |
+| 5 | Boutique | In progress |
 | 6 | Gym | |
 | 7 | Hotel | |
 | 8 | Gallery, final polish | |
@@ -19,6 +19,8 @@
 |---|---|---|---|---|
 | Clinic home, book, doctors, doctor, treatments, visit | 100 | 100 | 100 | 100 |
 | Gallery with clinic and restaurant | 100 | 100 | 100 | 100 |
+| Real estate home (with 3D running; first score was 82, fixed by splitting the 3D start-up) | 98 to 99 | 100 | 100 | 100 |
+| Real estate flats, flat, emi, compare, around, visit | 100 | 100 | 100 | 100 |
 | Restaurant home, menu, tables, order, about | 100, 98, 99, 100, 100 | 100 | 100 | 100 |
 
 ## How each demo is finished
@@ -41,6 +43,7 @@
 - Tests use the installed Chrome (`channel='chrome'`), because Playwright's own browser version is missing.
 - Tests run their parts side by side as separate sessions of one Chrome against one server, about 45 seconds a demo. `python tests/clinic.py 390` runs only matching parts.
 - `scripts/detect.sh` checks all pages in one browser run per width. Its low contrast hits on the restaurant home page are false: that text sits on the leaf drawing.
+- `python tests/look.py <demo> 1440:path 390:path` takes quick screenshots while building.
 - `python scripts/sheet.py out 1000 name name` joins screenshots from `.shots/` into one image for review.
 - `scripts/sub.py` makes exact text edits and fails if the passage is missing.
 - Shared demo states: each demo reads `useDemoState('<name>')`, and tests set them with `state=`.

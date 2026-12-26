@@ -30,6 +30,7 @@ export function Explorer() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const layer = useRef<HTMLDivElement>(null)
   const scene = useRef<BuildingScene | null>(null)
+  const gone = useRef(false)
   const f = flatById(query.get('flat') ?? '')
   const asked = Number(query.get('floor')) || f?.floor || 0
   const floor = floors.includes(asked) ? asked : null
@@ -45,17 +46,20 @@ export function Explorer() {
       const [{ createScene }] = await Promise.all([import('./scene'), wait(slow ? 4000 : 0)])
       if (!canvas.current || scene.current) return
       const now = latest.current
-      const s = createScene(canvas.current, {
+      const s = await createScene(canvas.current, {
         reduced, night: now.night,
         onFloor: (n) => latest.current.show(n),
         onFlat: (id) => latest.current.show(latest.current.floor, id),
         labels: () => [...(layer.current?.querySelectorAll<HTMLElement>('.on-flat') ?? [])],
         onLost: () => { scene.current?.dispose(); scene.current = null; setMode('off'); setWhy('The 3D view stopped, so here is the drawing instead.') },
       })
+      if (gone.current || scene.current) { s.dispose(); return }
       scene.current = s
-      s.setOpen(now.floor); s.setChosen(now.flat?.id ?? null)
+      const cur = latest.current
+      s.setNight(cur.night)
+      s.setOpen(cur.floor); s.setChosen(cur.flat?.id ?? null)
       setMode('ready')
-      if (now.floor === null) setTimeout(() => s.hint(6), 900)
+      if (cur.floor === null) setTimeout(() => s.hint(6), 900)
     } catch {
       setMode('off'); setWhy('Your browser cannot show the 3D view, so here is the drawing instead.')
     }
@@ -63,6 +67,7 @@ export function Explorer() {
 
   // The page is readable first. 3D starts when the browser is idle.
   useEffect(() => {
+    gone.current = false
     if (demo === 'no3d') { setMode('off'); setWhy('Your browser cannot show the 3D view, so here is the drawing instead.'); return }
     if (demo !== 'slow3d' && weak()) { setMode('off'); setWhy('Showing the light version to save data and battery.'); return }
     let idle = 0, timer = 0
@@ -70,6 +75,7 @@ export function Explorer() {
     if (document.readyState === 'complete') begin()
     else addEventListener('load', begin, { once: true })
     return () => {
+      gone.current = true
       removeEventListener('load', begin); clearTimeout(timer)
       if (idle) cancelIdleCallback(idle)
       scene.current?.dispose(); scene.current = null

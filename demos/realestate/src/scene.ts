@@ -32,11 +32,15 @@ function wall(out: BufferGeometry[], dir: 'h' | 'v', at: number, from: number, t
   put(c, to, 0, tall)
 }
 
-function floorParts() {
+/** Lets the page answer taps and paint between two pieces of setup work. */
+const breathe = () => new Promise<void>((r) => setTimeout(r, 0))
+
+async function floorParts() {
   const plaster: BufferGeometry[] = [], teal: BufferGeometry[] = [], slab: BufferGeometry[] = []
   const items: Record<Item['tone'], BufferGeometry[]> = { cloth: [], wood: [], white: [], teal: [] }
   const glass = {} as Record<Letter, BufferGeometry>, plate = {} as Record<Letter, BufferGeometry>
   for (const l of letters) {
+    await breathe()
     const p = plans[l], east = l === 'A' || l === 'D', south = l === 'C' || l === 'D'
     const edgeX = east ? W : 0, edgeY = south ? D : 0
     slab.push(box(p.x - 0.12, p.x + p.w + 0.12, p.y - (south ? 0 : 0.12), p.y + p.h + (south ? 0.12 : 0), -SLAB, 0))
@@ -93,13 +97,14 @@ class Spring {
   }
 }
 
-export function createScene(canvas: HTMLCanvasElement, o: Opts) {
+export async function createScene(canvas: HTMLCanvasElement, o: Opts) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' })
   let ratio = Math.min(devicePixelRatio, 1.75)
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = PCFShadowMap
   renderer.shadowMap.autoUpdate = false
   const scene = new Scene()
+  await breathe()
   const camera = new PerspectiveCamera(26, 1, 1, 400)
 
   // Every colour has a day and a night value.
@@ -135,7 +140,8 @@ export function createScene(canvas: HTMLCanvasElement, o: Opts) {
     return mesh
   }
 
-  const parts = floorParts()
+  const parts = await floorParts()
+  await breathe()
   const groups = new Map<number, Group>()
   const plates = new Map<string, Mesh>()
   for (const n of floors) {
@@ -155,6 +161,7 @@ export function createScene(canvas: HTMLCanvasElement, o: Opts) {
     groups.set(n, g)
     scene.add(g)
   }
+  await breathe()
   // roof
   const top = baseY(10)
   const roof = new Group(); roof.position.y = top
@@ -183,6 +190,7 @@ export function createScene(canvas: HTMLCanvasElement, o: Opts) {
   crowns.castShadow = stems.castShadow = true
   scene.add(crowns, stems)
 
+  await breathe()
   // State
   const slide = new Map(floors.map((n) => [n, new Spring(0)]))
   let open: number | null = null, hover: number | null = null, chosen: string | null = null
@@ -242,6 +250,7 @@ export function createScene(canvas: HTMLCanvasElement, o: Opts) {
     if (moved) renderer.shadowMap.needsUpdate = true
     const t0 = performance.now()
     renderer.render(scene, camera)
+    if (first) firstMs = performance.now() - t0
     slow(performance.now() - t0)
     first = false
     place()
@@ -251,7 +260,7 @@ export function createScene(canvas: HTMLCanvasElement, o: Opts) {
   const wake = () => { if (!raf && !dead) raf = requestAnimationFrame(paint) }
 
   // Weak graphics: drop sharpness and shadows rather than the 3D.
-  let heavy = 0
+  let heavy = 0, firstMs = 0
   function slow(ms: number) {
     if (first || ratio === 1) return
     heavy = ms > 28 ? heavy + 1 : 0
@@ -282,6 +291,9 @@ export function createScene(canvas: HTMLCanvasElement, o: Opts) {
     renderer.shadowMap.needsUpdate = true
     wake()
   }
+  aim()
+  await renderer.compileAsync(scene, camera)
+  await breathe()
   const ro = new ResizeObserver(resize)
   ro.observe(canvas.parentElement!)
 
@@ -399,7 +411,8 @@ export function createScene(canvas: HTMLCanvasElement, o: Opts) {
     },
     /** One short hint after loading: a floor slides forward and back. */
     hint(n: number) {
-      if (o.reduced || open !== null) return
+      // Not on devices where even one frame is hard work.
+      if (o.reduced || open !== null || firstMs > 60 || ratio === 1 && devicePixelRatio > 1) return
       hover = n; wake()
       setTimeout(() => { if (hover === n) { hover = null; wake() } }, 700)
     },
@@ -419,4 +432,4 @@ export function createScene(canvas: HTMLCanvasElement, o: Opts) {
     },
   }
 }
-export type BuildingScene = ReturnType<typeof createScene>
+export type BuildingScene = Awaited<ReturnType<typeof createScene>>

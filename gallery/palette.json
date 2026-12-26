@@ -1,72 +1,16 @@
-{
-  "colors": {
-    "white": "#FFFFFF",
-    "ink": "#1C1A2E",
-    "soft": "#56536B",
-    "scrubs": "#BFE3D3",
-    "clinicink": "#12323A",
-    "beet": "#A3174F",
-    "turmeric": "#F7B917",
-    "tamarind": "#2B120C",
-    "chillidark": "#8C0F17",
-    "chilli": "#B3161F",
-    "leaf": "#0E5A34"
-  },
-  "pairs": [
-    [
-      "ink",
-      "white",
-      "text"
-    ],
-    [
-      "soft",
-      "white",
-      "text"
-    ],
-    [
-      "white",
-      "ink",
-      "text"
-    ],
-    [
-      "clinicink",
-      "scrubs",
-      "text"
-    ],
-    [
-      "white",
-      "clinicink",
-      "text"
-    ],
-    [
-      "white",
-      "beet",
-      "text"
-    ],
-    [
-      "tamarind",
-      "turmeric",
-      "text"
-    ],
-    [
-      "chillidark",
-      "turmeric",
-      "text"
-    ],
-    [
-      "white",
-      "chilli",
-      "text"
-    ],
-    [
-      "white",
-      "leaf",
-      "text"
-    ],
-    [
-      "tamarind",
-      "white",
-      "text"
-    ]
-  ]
-}
+{"colors": {"white": "#FFFFFF", "ink": "#1C1A2E", "soft": "#56536B", "scrubs": "#BFE3D3", "clinicink": "#12323A", "beet": "#A3174F", "turmeric": "#F7B917", "tamarind": "#2B120C", "chillidark": "#8C0F17", "chilli": "#B3161F", "leaf": "#0E5A34", "sky": "#C4DDEE", "khink": "#13294B", "khteal": "#0B6A70", "navy": "#101A3A", "moon": "#E6ECF7", "lamp": "#FFC766"}, "pairs": [["ink", "white", "text"],
+["soft", "white", "text"],
+["white", "ink", "text"],
+["clinicink", "scrubs", "text"],
+["white", "clinicink", "text"],
+["white", "beet", "text"],
+["tamarind", "turmeric", "text"],
+["chillidark", "turmeric", "text"],
+["white", "chilli", "text"],
+["white", "leaf", "text"],
+["tamarind", "white", "text"],
+["khink", "sky", "text"],
+["white", "khteal", "text"],
+["moon", "navy", "text"],
+["navy", "lamp", "text"],
+["khink", "white", "text"]]}
