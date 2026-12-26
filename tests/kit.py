@@ -1,5 +1,5 @@
 """Small helpers for browser tests: one server, one browser, always closed."""
-import contextlib, os, shutil, socket, subprocess, sys, tempfile, time, urllib.request
+import contextlib, inspect, os, shutil, socket, subprocess, sys, tempfile, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -60,7 +60,10 @@ def run(demo, *parts, workers=5):
                 except Exception as e: s.problems.append(f'{name} STOPPED: {str(e)[:400]}')
             s.time = f'{name} {time.time() - t1:.0f}s'
             return s
-        with ThreadPoolExecutor(workers) as ex: done = list(ex.map(work, todo))
+        # A session that joins resets the emulated motion setting of every open page, so reduced-motion parts run alone.
+        alone = [t for t in todo if "reduced_motion='reduce'" in inspect.getsource(next(f for f in parts if t[0].startswith(f.__name__)))]
+        with ThreadPoolExecutor(workers) as ex: done = list(ex.map(work, [t for t in todo if t not in alone]))
+        done += [work(t) for t in alone]
     finally:
         if chrome: chrome.terminate(); chrome.wait()
         srv.terminate(); srv.wait(); time.sleep(.3); shutil.rmtree(prof, ignore_errors=True)

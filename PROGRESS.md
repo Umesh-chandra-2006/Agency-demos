@@ -1,6 +1,6 @@
 # Progress
 
-**Exact next step:** boutique. Lookbook photos come from the Cleveland Museum of Art open access collection (CC0). Check the palette, then build the thrown lookbook and shop.
+**Exact next step:** gym (PLAN.md section 4). Check the palette, then build the 3D bar and plan builder.
 
 | Order | Site | Status |
 |---|---|---|
@@ -8,7 +8,7 @@
 | 2 | Gallery, basic | Done |
 | 3 | Restaurant | Done |
 | 4 | Real estate | Done |
-| 5 | Boutique | In progress |
+| 5 | Boutique | Done |
 | 6 | Gym | |
 | 7 | Hotel | |
 | 8 | Gallery, final polish | |
@@ -21,7 +21,8 @@
 | Gallery with clinic and restaurant | 100 | 100 | 100 | 100 |
 | Real estate home (with 3D running; first score was 82, fixed by splitting the 3D start-up) | 98 to 99 | 100 | 100 | 100 |
 | Real estate flats, flat, emi, compare, around, visit | 100 | 100 | 100 | 100 |
-| Restaurant home, menu, tables, order, about | 100, 98, 99, 100, 100 | 100 | 100 | 100 |
+| Restaurant home, menu, tables, order, about | 100, 98, 98, 99, 100 | 100 | 100 | 100 |
+| Boutique home, shop, piece, outfit, size, wishlist, bag | 100 | 100 | 100 | 100 |
 
 ## How each demo is finished
 
@@ -42,6 +43,7 @@
 - `design-taste-frontend` stays uninstalled.
 - Tests use the installed Chrome (`channel='chrome'`), because Playwright's own browser version is missing.
 - Tests run their parts side by side as separate sessions of one Chrome against one server, about 45 seconds a demo. `python tests/clinic.py 390` runs only matching parts.
+- Parts that use `reduced_motion='reduce'` run alone after the rest, because a joining session resets the emulated setting of every open page.
 - `scripts/detect.sh` checks all pages in one browser run per width. Its low contrast hits on the restaurant home page are false: that text sits on the leaf drawing.
 - `python tests/look.py <demo> 1440:path 390:path` takes quick screenshots while building.
 - `python scripts/sheet.py out 1000 name name` joins screenshots from `.shots/` into one image for review.

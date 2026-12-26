@@ -1,0 +1,8 @@
+{
+  "colors": { "lilac": "#DCD3F2", "petal": "#F1ECFB", "rani": "#C70F62", "ranideep": "#A30B4F", "indigo": "#25206B", "mist": "#544F8C", "parrot": "#A9CF5B", "white": "#FFFFFF", "rim": "#7B71AE", "error": "#A3122B" },
+  "pairs": [
+    ["indigo", "lilac", "text"], ["mist", "lilac", "text"], ["ranideep", "lilac", "text"], ["rani", "lilac", "large"], ["white", "rani", "text"], ["white", "ranideep", "text"], ["white", "indigo", "text"], ["lilac", "indigo", "text"], ["parrot", "indigo", "text"],
+    ["indigo", "parrot", "text"], ["indigo", "white", "text"], ["mist", "white", "text"], ["ranideep", "white", "text"], ["rani", "white", "text"], ["indigo", "petal", "text"], ["mist", "petal", "text"], ["ranideep", "petal", "text"], ["error", "white", "text"], ["error", "petal", "text"], ["error", "lilac", "text"],
+    ["rim", "white", "ui"], ["rim", "petal", "ui"], ["rim", "lilac", "ui"]
+  ]
+}

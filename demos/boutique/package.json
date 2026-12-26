@@ -1,0 +1,6 @@
+{
+  "name": "@demos/boutique",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@fontsource-variable/kalnia": "^6.0.0", "@fontsource-variable/figtree": "^6.0.0" }
+}
